@@ -1,9 +1,8 @@
-//app.vue
-
 <script setup>
 import {ref} from 'vue';
 import DeveloperRegistration from "./greetings/presentation/components/developer-registration.vue";
 import {Developer} from "./greetings/domain/model/developer.entity.js";
+import DeveloperCountShow from "./greetings/presentation/components/developer-count-show.vue";
 
 const firstName = ref('');
 const lastName = ref('');
@@ -15,6 +14,7 @@ function updateRegisteredDeveloperInfo(developer) {
   lastName.value = developer.lastName;
   hasRegistered.value = true;
   console.log('Developer registered:', developer);
+  // TODO: Update Developer count
 }
 
 function resetRegisteredDeveloperInfo() {
@@ -36,4 +36,5 @@ function updateDeveloperCount(developer){
       @developer-registered="updateRegisteredDeveloperInfo"
       @registration-deferred="resetRegisteredDeveloperInfo"
     />
+  <developer-count-show :developer-count="developerCount"/>
 </template>
