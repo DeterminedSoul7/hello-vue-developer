@@ -1,3 +1,5 @@
+//app.vue
+
 <script setup>
 import {ref} from 'vue';
 import DeveloperRegistration from "./greetings/presentation/components/developer-registration.vue";
